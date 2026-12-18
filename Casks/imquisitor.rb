@@ -1,6 +1,6 @@
 cask "imquisitor" do
-  version "0.2.4"
-  sha256 "edd497644a06600b935c74b1fe7fac6cc2cbf8f6a778288d2f811eab45a8a7d3"
+  version "0.2.5"
+  sha256 "bd109cb40a1ffea5f2709cd379e0b888eff0479d774377987c9fab7d84e887ce"
 
   url "https://github.com/ondrik/imquisitor/releases/download/v#{version}/IMquisitor-#{version}.zip"
   name "IMquisitor"
