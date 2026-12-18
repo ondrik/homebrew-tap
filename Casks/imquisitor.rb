@@ -12,15 +12,14 @@ cask "imquisitor" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "IMquisitor.app"
 
   # IMquisitor is ad-hoc signed but not notarized: without this, Gatekeeper
   # refuses to open the downloaded app.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/IMquisitor.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/IMquisitor.app"]
   end
 
   zap trash: [
